@@ -1,11 +1,14 @@
 name: Daily Coursework Journal Submission
 
-# Runs when a written entry is pushed, so it is filed right away. Scheduled runs started
-# 5-10 hours late, past the form's 11:59 PM deadline.
+# Runs daily on schedule, or when an entry is pushed.
 on:
   schedule:
-    # 4:00 PM IST (16:00 IST) = 10:30 AM UTC, Monday–Friday
-    - cron: '30 10 * * 1-5'
+    # Primary run: 12:17 PM IST (06:47 UTC), every day.
+    # Non-round minutes avoid GitHub Actions scheduling queue spikes at :00/:30.
+    - cron: '47 6 * * *'
+    # Backup run: 7:23 PM IST (13:53 UTC), every day.
+    # Safety net before 11:59 PM IST deadline; skips automatically if already submitted today.
+    - cron: '53 13 * * *'
   workflow_dispatch:
     inputs:
       dry_run:
